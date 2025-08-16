@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân Công Nhiệm Vụ - 6 Chặng Thi Đấu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .stage-badge { background: linear-gradient(45deg, #ff6b6b, #feca57); }
+        .participant-tag { background: linear-gradient(45deg, #48cae4, #023e8a); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-3">
+                <p class="text-sm opacity-75">👨‍🏫 Tác giả: Thầy Vũ Tiến Lực - NHC</p>
+            </div>
+            <h1 class="text-4xl font-bold text-center mb-2">🏆 Phân Công Nhiệm Vụ</h1>
+            <p class="text-center text-lg opacity-90">6 Chặng Thi Đấu - Quản Lý Nhân Sự</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Summary Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg card-hover">
+                <div class="text-3xl font-bold text-blue-600" id="totalParticipants">67</div>
+                <div class="text-gray-600 mt-1">Tổng học sinh</div>
+            </div>
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg card-hover">
+                <div class="text-3xl font-bold text-green-600">6</div>
+                <div class="text-gray-600 mt-1">Chặng thi đấu</div>
+            </div>
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg card-hover">
+                <div class="text-3xl font-bold text-purple-600" id="reserveCount">2-3</div>
+                <div class="text-gray-600 mt-1">Dự phòng</div>
+            </div>
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg card-hover">
+                <div class="text-3xl font-bold text-orange-600">95'</div>
+                <div class="text-gray-600 mt-1">Tổng thời gian</div>
+            </div>
+        </div>
+
+        <!-- Stages Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Stage 1 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="stage-badge text-white p-4">
+                    <h3 class="text-xl font-bold flex items-center">
+                        🎨 Chặng 1 - Kết nối sáng tạo
+                        <span class="ml-auto text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">35 phút</span>
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="participant-tag text-white px-4 py-2 rounded-full text-sm font-medium">5 học sinh</span>
+                        <span class="text-gray-500 text-sm">Sáng tạo • Vẽ đẹp • MC tốt</span>
+                    </div>
+                    <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-lg mr-2">📍</span>
+                            <span class="font-medium">Địa điểm: Sân trường</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                            <span class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">1</span>
+                            <span class="font-medium">Lead sáng tạo</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                            <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">2</span>
+                            <span class="font-medium">Thiết kế logo</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                            <span class="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">2</span>
+                            <span class="font-medium">MC thuyết trình</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-red-500 to-pink-500 text-white p-4">
+                    <h3 class="text-xl font-bold flex items-center">
+                        🐉 Chặng 2 - Rồng rắn lên mây
+                        <span class="ml-auto text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">10 phút</span>
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-gradient-to-r from-red-400 to-pink-400 text-white px-4 py-2 rounded-full text-sm font-medium">10 học sinh</span>
+                        <span class="text-gray-500 text-sm">Chạy nhanh • Phản xạ tốt</span>
+                    </div>
+                    <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-lg mr-2">📍</span>
+                            <span class="font-medium">Địa điểm: Khu học Quốc phòng (Khu D)</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-red-50 rounded-lg">
+                            <span class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">2</span>
+                            <span class="font-medium">Đầu hàng (nam nhanh, khỏe)</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                            <span class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">1</span>
+                            <span class="font-medium">Cuối hàng (nhỏ, né tốt)</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-orange-50 rounded-lg">
+                            <span class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">7</span>
+                            <span class="font-medium">Giữa hàng (đều sức)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-green-500 to-teal-500 text-white p-4">
+                    <h3 class="text-xl font-bold flex items-center">
+                        ⚽ Chặng 3 - Siêu cầu thủ
+                        <span class="ml-auto text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">10 phút</span>
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-gradient-to-r from-green-400 to-teal-400 text-white px-4 py-2 rounded-full text-sm font-medium">10 học sinh (5 nam, 5 nữ)</span>
+                        <span class="text-gray-500 text-sm">Đá bóng giỏi • Sút chính xác</span>
+                    </div>
+                    <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-lg mr-2">📍</span>
+                            <span class="font-medium">Địa điểm: Nhà thi đấu</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                            <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">5</span>
+                            <span class="font-medium">Sút chủ lực (3 nam + 2 nữ giỏi)</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-teal-50 rounded-lg">
+                            <span class="w-8 h-8 bg-teal-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">5</span>
+                            <span class="font-medium">Hỗ trợ, giữ nhịp xen kẽ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white p-4">
+                    <h3 class="text-xl font-bold flex items-center">
+                        🧞‍♂️ Chặng 4 - Chiếc thảm thần kỳ
+                        <span class="ml-auto text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">15 phút</span>
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-gradient-to-r from-indigo-400 to-purple-400 text-white px-4 py-2 rounded-full text-sm font-medium">10 học sinh</span>
+                        <span class="text-gray-500 text-sm">Nhanh nhẹn • Cân bằng tốt</span>
+                    </div>
+                    <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-lg mr-2">📍</span>
+                            <span class="font-medium">Địa điểm: Nửa cuối sân trường (Khu B)</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-indigo-50 rounded-lg">
+                            <span class="w-8 h-8 bg-indigo-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">1</span>
+                            <span class="font-medium">Chỉ huy nhịp bước</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                            <span class="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">2</span>
+                            <span class="font-medium">Giữ biên thảm (khỏe)</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-pink-50 rounded-lg">
+                            <span class="w-8 h-8 bg-pink-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">7</span>
+                            <span class="font-medium">Di chuyển đồng bộ (nhẹ, nhanh)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 5 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white p-4">
+                    <h3 class="text-xl font-bold flex items-center">
+                        🤝 Chặng 5 - Đồng tâm hợp ý
+                        <span class="ml-auto text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">10 phút</span>
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-4 py-2 rounded-full text-sm font-medium">15 học sinh</span>
+                        <span class="text-gray-500 text-sm">Khéo tay • Phối hợp nhịp nhàng</span>
+                    </div>
+                    <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-lg mr-2">📍</span>
+                            <span class="font-medium">Địa điểm: Nửa sân sau ngoài trời (Khu D)</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                            <span class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">14</span>
+                            <span class="font-medium">7-8 cặp (nam-nữ hoặc cao-thấp)</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-orange-50 rounded-lg">
+                            <span class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">1</span>
+                            <span class="font-medium">Điều phối nhịp</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 6 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white p-4">
+                    <h3 class="text-xl font-bold flex items-center">
+                        💧 Chặng 6 - Đưa nước về làng
+                        <span class="ml-auto text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">15 phút</span>
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-gradient-to-r from-cyan-400 to-blue-400 text-white px-4 py-2 rounded-full text-sm font-medium">12 học sinh</span>
+                        <span class="text-gray-500 text-sm">Thăng bằng tốt • Chân khỏe</span>
+                    </div>
+                    <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-lg mr-2">📍</span>
+                            <span class="font-medium">Địa điểm: Nửa đầu sân ngoài trời (Khu D)</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-cyan-50 rounded-lg">
+                            <span class="w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">6</span>
+                            <span class="font-medium">Nhóm 1 - Chuyền & nhận</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                            <span class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">6</span>
+                            <span class="font-medium">Nhóm 2 - Chuyền & nhận</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reserve Section -->
+        <div class="mt-8 bg-gradient-to-r from-gray-700 to-gray-900 text-white rounded-xl p-6 shadow-lg">
+            <h3 class="text-2xl font-bold mb-4 flex items-center">
+                🛡️ Đội Dự Phòng
+            </h3>
+            <div class="bg-white bg-opacity-10 rounded-lg p-4">
+                <p class="text-lg mb-2"><strong>2-3 học sinh</strong> thể lực tốt, đa năng</p>
+                <p class="text-gray-300">Có thể thay thế ở bất kỳ chặng nào khi cần thiết</p>
+            </div>
+        </div>
+
+        <!-- Assignment Tool -->
+        <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">🎯 Công Cụ Phân Công</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tên học sinh</label>
+                    <input type="text" id="studentName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập tên học sinh...">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Chọn chặng</label>
+                    <select id="stageSelect" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">-- Chọn chặng --</option>
+                        <option value="1">Chặng 1 - Kết nối sáng tạo</option>
+                        <option value="2">Chặng 2 - Rồng rắn lên mây</option>
+                        <option value="3">Chặng 3 - Siêu cầu thủ</option>
+                        <option value="4">Chặng 4 - Chiếc thảm thần kỳ</option>
+                        <option value="5">Chặng 5 - Đồng tâm hợp ý</option>
+                        <option value="6">Chặng 6 - Đưa nước về làng</option>
+                        <option value="reserve">Dự phòng</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Vai trò cụ thể</label>
+                <input type="text" id="roleInput" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="VD: Lead sáng tạo, Đầu hàng, Sút chủ lực...">
+            </div>
+            
+            <button onclick="assignStudent()" class="w-full mt-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105">
+                ➕ Phân Công Học Sinh
+            </button>
+        </div>
+
+        <!-- Assignment List -->
+        <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">📋 Danh Sách Phân Công</h3>
+            <div id="assignmentList" class="space-y-3">
+                <p class="text-gray-500 text-center py-8">Chưa có học sinh nào được phân công. Hãy bắt đầu phân công bằng công cụ ở trên!</p>
+            </div>
+            <div class="flex gap-4 mt-6">
+                <button onclick="exportAssignments()" class="flex-1 bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition-colors">
+                    📄 Xuất Văn Bản
+                </button>
+                <button onclick="clearAssignments()" class="flex-1 bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition-colors">
+                    🗑️ Xóa Tất Cả
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 max-w-4xl w-full mx-4 max-h-[80vh] overflow-hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold text-gray-800">📄 Danh Sách Phân Công</h3>
+                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            </div>
+            <div class="mb-4">
+                <textarea id="exportText" class="w-full h-96 p-4 border border-gray-300 rounded-lg font-mono text-sm resize-none" readonly></textarea>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="copyToClipboard()" class="flex-1 bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                    📋 Copy Văn Bản
+                </button>
+                <button onclick="downloadText()" class="flex-1 bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition-colors">
+                    💾 Tải Xuống
+                </button>
+                <button onclick="closeExportModal()" class="flex-1 bg-gray-500 text-white py-2 px-4 rounded-lg hover:bg-gray-600 transition-colors">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let assignments = JSON.parse(localStorage.getItem('assignments')) || [];
+        
+        const stageNames = {
+            '1': 'Kết nối sáng tạo',
+            '2': 'Rồng rắn lên mây', 
+            '3': 'Siêu cầu thủ',
+            '4': 'Chiếc thảm thần kỳ',
+            '5': 'Đồng tâm hợp ý',
+            '6': 'Đưa nước về làng',
+            'reserve': 'Dự phòng'
+        };
+
+        const stageColors = {
+            '1': 'bg-gradient-to-r from-pink-500 to-orange-500',
+            '2': 'bg-gradient-to-r from-red-500 to-pink-500',
+            '3': 'bg-gradient-to-r from-green-500 to-teal-500',
+            '4': 'bg-gradient-to-r from-indigo-500 to-purple-500',
+            '5': 'bg-gradient-to-r from-yellow-500 to-orange-500',
+            '6': 'bg-gradient-to-r from-cyan-500 to-blue-500',
+            'reserve': 'bg-gradient-to-r from-gray-600 to-gray-800'
+        };
+
+        function assignStudent() {
+            const name = document.getElementById('studentName').value.trim();
+            const stage = document.getElementById('stageSelect').value;
+            const role = document.getElementById('roleInput').value.trim();
+
+            if (!name || !stage) {
+                alert('Vui lòng nhập đầy đủ tên học sinh và chọn chặng!');
+                return;
+            }
+
+            const assignment = {
+                id: Date.now(),
+                name: name,
+                stage: stage,
+                stageName: stageNames[stage],
+                role: role || 'Chưa xác định vai trò',
+                timestamp: new Date().toLocaleString('vi-VN')
+            };
+
+            assignments.push(assignment);
+            localStorage.setItem('assignments', JSON.stringify(assignments));
+            
+            // Clear form
+            document.getElementById('studentName').value = '';
+            document.getElementById('stageSelect').value = '';
+            document.getElementById('roleInput').value = '';
+            
+            renderAssignments();
+        }
+
+        function removeAssignment(id) {
+            assignments = assignments.filter(a => a.id !== id);
+            localStorage.setItem('assignments', JSON.stringify(assignments));
+            renderAssignments();
+        }
+
+        function clearAssignments() {
+            if (confirm('Bạn có chắc chắn muốn xóa tất cả phân công?')) {
+                assignments = [];
+                localStorage.removeItem('assignments');
+                renderAssignments();
+            }
+        }
+
+        function renderAssignments() {
+            const container = document.getElementById('assignmentList');
+            
+            if (assignments.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">Chưa có học sinh nào được phân công. Hãy bắt đầu phân công bằng công cụ ở trên!</p>';
+                return;
+            }
+
+            container.innerHTML = assignments.map(assignment => `
+                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                    <div class="flex items-center space-x-4">
+                        <div class="${stageColors[assignment.stage]} text-white px-3 py-1 rounded-full text-sm font-medium">
+                            ${assignment.stageName}
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-900">${assignment.name}</div>
+                            <div class="text-sm text-gray-600">${assignment.role}</div>
+                            <div class="text-xs text-gray-400">${assignment.timestamp}</div>
+                        </div>
+                    </div>
+                    <button onclick="removeAssignment(${assignment.id})" class="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-50 transition-colors">
+                        ❌
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function exportAssignments() {
+            if (assignments.length === 0) {
+                alert('Chưa có học sinh nào được phân công!');
+                return;
+            }
+
+            // Group assignments by stage
+            const groupedAssignments = {};
+            assignments.forEach(assignment => {
+                if (!groupedAssignments[assignment.stage]) {
+                    groupedAssignments[assignment.stage] = [];
+                }
+                groupedAssignments[assignment.stage].push(assignment);
+            });
+
+            // Stage details with locations and tips
+            const stageDetails = {
+                '1': {
+                    name: 'Kết nối sáng tạo',
+                    time: '35 phút',
+                    quantity: '5 HS',
+                    criteria: 'Sáng tạo, vẽ đẹp, MC tốt, tư duy nhanh',
+                    location: 'Sân trường',
+                    tips: [
+                        'Chuẩn bị ý tưởng slogan & logo trước ngày thi.',
+                        'Dùng màu nổi bật, dễ nhớ.',
+                        'MC nói to, rõ, tạo ấn tượng với BGK.'
+                    ]
+                },
+                '2': {
+                    name: 'Rồng rắn lên mây',
+                    time: '10 phút',
+                    quantity: '10 HS',
+                    criteria: 'Chạy nhanh, phản xạ tốt, bảo vệ bóng khéo',
+                    location: 'Khu học Quốc phòng (Khu D)',
+                    tips: [
+                        'Đầu hàng chạy vòng khéo, thay đổi hướng bất ngờ.',
+                        'Cuối hàng bảo vệ bóng sát người, dùng thân che.',
+                        'Giữ đội hình liền mạch để không bị đứt hàng.'
+                    ]
+                },
+                '3': {
+                    name: 'Siêu cầu thủ',
+                    time: '10 phút',
+                    quantity: '10 HS (5 nam, 5 nữ)',
+                    criteria: 'Đá bóng giỏi, sút chính xác',
+                    location: 'Nhà thi đấu',
+                    tips: [
+                        'Chia lượt xen kẽ nam – nữ để giữ nhịp đều.',
+                        'Người sút chủ lực nên nhận bóng từ góc thuận chân.',
+                        'Giữ bình tĩnh, không vội khi sút để tránh trượt khung.'
+                    ]
+                },
+                '4': {
+                    name: 'Chiếc thảm thần kỳ',
+                    time: '15 phút',
+                    quantity: '10 HS',
+                    criteria: 'Nhanh nhẹn, cân bằng tốt, phối hợp ăn ý',
+                    location: 'Nửa cuối sân trường (Khu B)',
+                    tips: [
+                        'Cả đội hô nhịp bước đồng đều.',
+                        'Người giữ biên thảm phải kéo nhanh, không để thảm nhăn.',
+                        'Tránh bước quá dài dễ mất thăng bằng.'
+                    ]
+                },
+                '5': {
+                    name: 'Đồng tâm hợp ý',
+                    time: '10 phút',
+                    quantity: '15 HS',
+                    criteria: 'Khéo tay, phối hợp nhịp nhàng, chính xác',
+                    location: 'Nửa sân sau ngoài trời (Khu D)',
+                    tips: [
+                        'Luyện 2–3 lượt thử trước khi thi để tìm tốc độ tối ưu.',
+                        'Người điều phối ra lệnh "giữ – đưa – hạ" để đồng bộ.',
+                        'Cầm dây ở đúng vị trí đánh dấu để bóng không lắc.'
+                    ]
+                },
+                '6': {
+                    name: 'Đưa nước về làng',
+                    time: '15 phút',
+                    quantity: '12 HS',
+                    criteria: 'Thăng bằng tốt, chân khỏe, khéo léo',
+                    location: 'Nửa đầu sân ngoài trời (Khu D)',
+                    tips: [
+                        'Người chuyền đặt xô nhẹ vào chân người nhận.',
+                        'Người nhận giữ chắc rồi mới di chuyển.',
+                        'Chia nhóm có cả nam & nữ để sức và khéo đều.'
+                    ]
+                }
+            };
+
+            // Generate text content
+            let textContent = '🏆 KẾ HOẠCH PHÂN CÔNG NHIỆM VỤ - 6 CHẶNG THI ĐẤU\n';
+            textContent += '=' .repeat(65) + '\n';
+            textContent += '👨‍🏫 Tác giả: Thầy Vũ Tiến Lực - NHC\n\n';
+            textContent += `📅 Thời gian xuất: ${new Date().toLocaleString('vi-VN')}\n`;
+            textContent += `👥 Tổng số học sinh đã phân công: ${assignments.length}\n\n`;
+
+            // Add detailed stage information
+            textContent += '📋 KẾ HOẠCH CHI TIẾT TỪNG CHẶNG\n';
+            textContent += '=' .repeat(40) + '\n\n';
+
+            const stageOrder = ['1', '2', '3', '4', '5', '6'];
+            
+            stageOrder.forEach(stageId => {
+                const details = stageDetails[stageId];
+                if (details) {
+                    textContent += `Chặng ${stageId} – ${details.name} (${details.time})\n`;
+                    textContent += `• Số lượng: ${details.quantity}\n`;
+                    textContent += `• Tiêu chí: ${details.criteria}\n`;
+                    textContent += `• Địa điểm: ${details.location}\n`;
+                    textContent += `• Mẹo chiến thắng:\n`;
+                    details.tips.forEach(tip => {
+                        textContent += `  • ${tip}\n`;
+                    });
+                    textContent += '\n⸻\n\n';
+                }
+            });
+
+            // Add assigned students section
+            textContent += '👥 DANH SÁCH HỌC SINH ĐÃ PHÂN CÔNG\n';
+            textContent += '=' .repeat(45) + '\n\n';
+
+            stageOrder.forEach(stageId => {
+                if (groupedAssignments[stageId]) {
+                    const stageName = stageNames[stageId];
+                    textContent += `🎯 CHẶNG ${stageId} - ${stageName.toUpperCase()}\n`;
+                    textContent += '-'.repeat(50) + '\n';
+                    
+                    groupedAssignments[stageId].forEach((assignment, index) => {
+                        textContent += `${index + 1}. ${assignment.name}\n`;
+                        textContent += `   Vai trò: ${assignment.role}\n`;
+                        textContent += `   Thời gian phân công: ${assignment.timestamp}\n\n`;
+                    });
+                    textContent += '\n';
+                }
+            });
+
+            // Add reserve team if exists
+            if (groupedAssignments['reserve']) {
+                textContent += `🛡️ ĐỘI DỰ PHÒNG\n`;
+                textContent += '-'.repeat(20) + '\n';
+                groupedAssignments['reserve'].forEach((assignment, index) => {
+                    textContent += `${index + 1}. ${assignment.name}\n`;
+                    textContent += `   Vai trò: ${assignment.role}\n`;
+                    textContent += `   Thời gian phân công: ${assignment.timestamp}\n\n`;
+                });
+                textContent += '\n';
+            }
+
+            // Summary by stage
+            textContent += '📊 TỔNG KẾT THEO CHẶNG\n';
+            textContent += '=' .repeat(30) + '\n';
+            stageOrder.forEach(stageId => {
+                if (groupedAssignments[stageId]) {
+                    const count = groupedAssignments[stageId].length;
+                    textContent += `• Chặng ${stageId} - ${stageNames[stageId]}: ${count} học sinh\n`;
+                }
+            });
+            if (groupedAssignments['reserve']) {
+                textContent += `• Dự phòng: ${groupedAssignments['reserve'].length} học sinh\n`;
+            }
+
+            textContent += '\n' + '=' .repeat(65) + '\n';
+            textContent += '🎯 Chúc các em thi đấu thành công và đạt kết quả cao!\n';
+
+            document.getElementById('exportText').value = textContent;
+            document.getElementById('exportModal').classList.remove('hidden');
+            document.getElementById('exportModal').classList.add('flex');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.add('hidden');
+            document.getElementById('exportModal').classList.remove('flex');
+        }
+
+        function copyToClipboard() {
+            const textArea = document.getElementById('exportText');
+            textArea.select();
+            textArea.setSelectionRange(0, 99999); // For mobile devices
+            
+            try {
+                document.execCommand('copy');
+                alert('✅ Đã copy văn bản vào clipboard!');
+            } catch (err) {
+                // Fallback for modern browsers
+                navigator.clipboard.writeText(textArea.value).then(() => {
+                    alert('✅ Đã copy văn bản vào clipboard!');
+                }).catch(() => {
+                    alert('❌ Không thể copy. Vui lòng chọn và copy thủ công!');
+                });
+            }
+        }
+
+        function downloadText() {
+            const textContent = document.getElementById('exportText').value;
+            const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Phan_cong_nhiem_vu_${new Date().toISOString().slice(0, 10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            alert('✅ Đã tải xuống file văn bản!');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('exportModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeExportModal();
+            }
+        });
+
+        // Initialize
+        renderAssignments();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96fd15928081f8ff',t:'MTc1NTMwNjk2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
